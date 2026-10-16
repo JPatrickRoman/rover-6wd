@@ -1,0 +1,155 @@
+{
+  "robot": "rover_6wd",
+  "paquete": "rover_6wd",
+  "link_raiz": "base_link",
+  "fijo": false,
+  "z_aparicion_m": 0.241,
+  "masa_total_kg": 4.6343,
+  "links": {
+    "base_link": 0.87594,
+    "balancin_izq": 0.25933,
+    "bogie_izq": 0.49408,
+    "direccion_del_izq": 0.26543,
+    "rueda_del_izq": 0.1983,
+    "rueda_med_izq": 0.1983,
+    "direccion_tras_izq": 0.26543,
+    "rueda_tras_izq": 0.1983,
+    "balancin_der": 0.25933,
+    "bogie_der": 0.49408,
+    "direccion_del_der": 0.26543,
+    "rueda_del_der": 0.1983,
+    "rueda_med_der": 0.1983,
+    "direccion_tras_der": 0.26543,
+    "rueda_tras_der": 0.1983
+  },
+  "juntas_controladas": [],
+  "reductoras": {},
+  "rover": {
+    "tipo": "rocker_bogie",
+    "via_m": 0.284,
+    "largo_m": 0.4,
+    "r_rueda_m": 0.056,
+    "despeje_m": 0.191,
+    "altura_base_m": 0.231,
+    "v_max": 0.174,
+    "w_max": 0.7,
+    "ruedas": {
+      "rueda_del_izq": {
+        "junta": "rueda_del_izq_joint",
+        "direccion": "direccion_del_izq_joint",
+        "x": 0.2,
+        "y": 0.142
+      },
+      "rueda_med_izq": {
+        "junta": "rueda_med_izq_joint",
+        "direccion": null,
+        "x": 0.0,
+        "y": 0.142
+      },
+      "rueda_tras_izq": {
+        "junta": "rueda_tras_izq_joint",
+        "direccion": "direccion_tras_izq_joint",
+        "x": -0.2,
+        "y": 0.142
+      },
+      "rueda_del_der": {
+        "junta": "rueda_del_der_joint",
+        "direccion": "direccion_del_der_joint",
+        "x": 0.2,
+        "y": -0.142
+      },
+      "rueda_med_der": {
+        "junta": "rueda_med_der_joint",
+        "direccion": null,
+        "x": 0.0,
+        "y": -0.142
+      },
+      "rueda_tras_der": {
+        "junta": "rueda_tras_der_joint",
+        "direccion": "direccion_tras_der_joint",
+        "x": -0.2,
+        "y": -0.142
+      }
+    },
+    "diferencial": {
+      "k": 60.0,
+      "c": 0.0,
+      "juntas": [
+        "balancin_izq_joint",
+        "balancin_der_joint"
+      ]
+    },
+    "suspension": [
+      "balancin_izq_joint",
+      "balancin_der_joint",
+      "bogie_izq_joint",
+      "bogie_der_joint"
+    ],
+    "escalon_m": 0.045
+  },
+  "pista": {
+    "puntos": [
+      [
+        0.5,
+        0.0
+      ],
+      [
+        6.0,
+        0.0
+      ],
+      [
+        7.0,
+        -0.426
+      ],
+      [
+        9.0,
+        0.426
+      ],
+      [
+        11.0,
+        -0.426
+      ],
+      [
+        12.5,
+        0.0
+      ],
+      [
+        18.36,
+        0.0
+      ]
+    ],
+    "meta_x": 18.36,
+    "tramos": [
+      [
+        "plataforma",
+        1.3,
+        2.8
+      ],
+      [
+        "piedras",
+        3.3,
+        5.3
+      ],
+      [
+        "slalom",
+        6.0,
+        12.5
+      ],
+      [
+        "colina",
+        13.2,
+        17.16
+      ],
+      [
+        "meta",
+        17.16,
+        18.36
+      ]
+    ],
+    "escalon_m": 0.0336
+  },
+  "mundo": "plano.sdf",
+  "nodos": [
+    "conduccion_rover.py"
+  ]
+}

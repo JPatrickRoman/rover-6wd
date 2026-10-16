@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!-- Exportado del CAD (CadQuery): masas, inercias y mallas de cada pieza. -->
+<!-- Sensores, plugins de tracción y demás van en rover_6wd_gazebo.xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="base_link">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry><material name="base_link_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <collision><origin xyz="0 0 0.008"/><geometry><box size="0.21 0.15 0.096"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__tapa.stl" scale="0.001 0.001 0.001"/></geometry><material name="tapa_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__barra_diferencial.stl" scale="0.001 0.001 0.001"/></geometry><material name="barra_diferencial_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__mastil.stl" scale="0.001 0.001 0.001"/></geometry><material name="mastil_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__cabeza_camara.stl" scale="0.001 0.001 0.001"/></geometry><material name="cabeza_camara_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__bateria_3s_2200.stl" scale="0.001 0.001 0.001"/></geometry><material name="bateria_3s_2200_color"><color rgba="0.15 0.2 0.55 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__raspberry_pi_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="raspberry_pi_4_color"><color rgba="0.05 0.45 0.2 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__driver_mdd10a_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="driver_mdd10a_1_color"><color rgba="0.75 0.1 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__driver_mdd10a_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="driver_mdd10a_2_color"><color rgba="0.75 0.1 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__driver_mdd10a_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="driver_mdd10a_3_color"><color rgba="0.75 0.1 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__pca9685.stl" scale="0.001 0.001 0.001"/></geometry><material name="pca9685_color"><color rgba="0.05 0.45 0.2 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__reguladores.stl" scale="0.001 0.001 0.001"/></geometry><material name="reguladores_color"><color rgba="0.1 0.25 0.6 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/base_link__camara_rpi_v3.stl" scale="0.001 0.001 0.001"/></geometry><material name="camara_rpi_v3_color"><color rgba="0.05 0.45 0.2 1"/></material></visual>
+    <inertial><origin xyz="0.012348 -0.006372 0.001694"/><mass value="0.875944"/>
+      <inertia ixx="0.00431165" iyy="0.00565405" izz="0.00548913" ixy="-0.000253148" ixz="-0.000449962" iyz="-0.000569169"/></inertial>
+  </link>
+  <gazebo reference="base_link"><sensor name="imu" type="imu"><topic>/rover_6wd/imu</topic><gz_frame_id>base_link</gz_frame_id><update_rate>100</update_rate><always_on>true</always_on></sensor></gazebo>
+  <link name="balancin_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="balancin_izq_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_izq__tubo_delantero.stl" scale="0.001 0.001 0.001"/></geometry><material name="tubo_delantero_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_izq__nodo_delantero.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_delantero_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_izq__servo_direccion.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo_direccion_color"><color rgba="0.08 0.08 0.1 1"/></material></visual>
+    <inertial><origin xyz="0.097103 0.019692 -0.052613"/><mass value="0.259334"/>
+      <inertia ixx="0.000344467" iyy="0.00339011" izz="0.00326077" ixy="-0.000107943" ixz="0.000336799" iyz="5.71192e-05"/></inertial>
+  </link>
+  <link name="bogie_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="bogie_izq_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__tubo_bogie.stl" scale="0.001 0.001 0.001"/></geometry><material name="tubo_bogie_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__nodo_central.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_central_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__horquilla.stl" scale="0.001 0.001 0.001"/></geometry><material name="horquilla_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__nodo_trasero.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_trasero_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_izq__servo_direccion.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo_direccion_color"><color rgba="0.08 0.08 0.1 1"/></material></visual>
+    <inertial><origin xyz="0.039371 0.019554 -0.014691"/><mass value="0.49408"/>
+      <inertia ixx="0.0011991" iyy="0.00447227" izz="0.00387159" ixy="0.000146951" ixz="0.00135494" iyz="-8.782e-06"/></inertial>
+  </link>
+  <link name="direccion_del_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="direccion_del_izq_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_izq__bocina.stl" scale="0.001 0.001 0.001"/></geometry><material name="bocina_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_izq__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_izq__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 -0.031785 0.014993"/><mass value="0.265433"/>
+      <inertia ixx="0.000309217" iyy="0.00016709" izz="0.000207535" ixy="0" ixz="0" iyz="1.20826e-05"/></inertial>
+  </link>
+  <link name="rueda_del_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_del_izq_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_izq__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_izq__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_del_izq"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <link name="rueda_med_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_med_izq_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_izq__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_izq__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_med_izq"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <link name="direccion_tras_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="direccion_tras_izq_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_izq__bocina.stl" scale="0.001 0.001 0.001"/></geometry><material name="bocina_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_izq__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_izq__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 -0.031785 0.014993"/><mass value="0.265433"/>
+      <inertia ixx="0.000309217" iyy="0.00016709" izz="0.000207535" ixy="0" ixz="0" iyz="1.20826e-05"/></inertial>
+  </link>
+  <link name="rueda_tras_izq">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_izq.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_tras_izq_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_izq__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_izq__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_tras_izq"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <link name="balancin_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="balancin_der_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_der__tubo_delantero.stl" scale="0.001 0.001 0.001"/></geometry><material name="tubo_delantero_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_der__nodo_delantero.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_delantero_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/balancin_der__servo_direccion.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo_direccion_color"><color rgba="0.08 0.08 0.1 1"/></material></visual>
+    <inertial><origin xyz="0.097103 -0.019692 -0.052613"/><mass value="0.259334"/>
+      <inertia ixx="0.000344467" iyy="0.00339011" izz="0.00326077" ixy="0.000107943" ixz="0.000336799" iyz="-5.71192e-05"/></inertial>
+  </link>
+  <link name="bogie_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="bogie_der_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__tubo_bogie.stl" scale="0.001 0.001 0.001"/></geometry><material name="tubo_bogie_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__nodo_central.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_central_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__horquilla.stl" scale="0.001 0.001 0.001"/></geometry><material name="horquilla_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__nodo_trasero.stl" scale="0.001 0.001 0.001"/></geometry><material name="nodo_trasero_color"><color rgba="0.93 0.93 0.9 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/bogie_der__servo_direccion.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo_direccion_color"><color rgba="0.08 0.08 0.1 1"/></material></visual>
+    <inertial><origin xyz="0.039371 -0.019554 -0.014691"/><mass value="0.49408"/>
+      <inertia ixx="0.0011991" iyy="0.00447227" izz="0.00387159" ixy="-0.000146951" ixz="0.00135494" iyz="8.782e-06"/></inertial>
+  </link>
+  <link name="direccion_del_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="direccion_del_der_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_der__bocina.stl" scale="0.001 0.001 0.001"/></geometry><material name="bocina_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_der__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_del_der__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 0.031785 0.014993"/><mass value="0.265433"/>
+      <inertia ixx="0.000309217" iyy="0.00016709" izz="0.000207535" ixy="0" ixz="0" iyz="-1.20826e-05"/></inertial>
+  </link>
+  <link name="rueda_del_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_del_der_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_der__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_del_der__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 -0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_del_der"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <link name="rueda_med_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_med_der_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_der__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_med_der__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 -0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_med_der"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <link name="direccion_tras_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="direccion_tras_der_color"><color rgba="0.85 0.45 0.1 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_der__bocina.stl" scale="0.001 0.001 0.001"/></geometry><material name="bocina_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_der__carcasa_motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="carcasa_motor_color"><color rgba="0.2 0.2 0.22 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/direccion_tras_der__motor.stl" scale="0.001 0.001 0.001"/></geometry><material name="motor_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 0.031785 0.014993"/><mass value="0.265433"/>
+      <inertia ixx="0.000309217" iyy="0.00016709" izz="0.000207535" ixy="0" ixz="0" iyz="-1.20826e-05"/></inertial>
+  </link>
+  <link name="rueda_tras_der">
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_der.stl" scale="0.001 0.001 0.001"/></geometry><material name="rueda_tras_der_color"><color rgba="0.06 0.06 0.06 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.056" length="0.0600311"/></geometry></collision>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_der__llanta.stl" scale="0.001 0.001 0.001"/></geometry><material name="llanta_color"><color rgba="0.75 0.75 0.78 1"/></material></visual>
+    <visual><geometry><mesh filename="package://rover_6wd/meshes/rueda_tras_der__acople.stl" scale="0.001 0.001 0.001"/></geometry><material name="acople_color"><color rgba="0.7 0.7 0.72 1"/></material></visual>
+    <inertial><origin xyz="0 -0.004 0"/><mass value="0.198304"/>
+      <inertia ixx="0.000303557" iyy="0.000458741" izz="0.000303557" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rueda_tras_der"><mu1>1</mu1><mu2>1</mu2></gazebo>
+  <joint name="balancin_izq_joint" type="revolute"><parent link="base_link"/><child link="balancin_izq"/><origin xyz="0 0.09 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.35" upper="0.35" effort="200" velocity="5"/><dynamics damping="3" friction="0"/></joint>
+  <joint name="bogie_izq_joint" type="revolute"><parent link="balancin_izq"/><child link="bogie_izq"/><origin xyz="-0.1 0 -0.11" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.35" upper="0.35" effort="200" velocity="5"/><dynamics damping="0.2" friction="0"/></joint>
+  <joint name="direccion_del_izq_joint" type="revolute"><parent link="balancin_izq"/><child link="direccion_del_izq"/><origin xyz="0.2 0.052 -0.175" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.6" upper="1.6" effort="3.4" velocity="8"/><dynamics damping="0.5" friction="0"/></joint>
+  <joint name="rueda_del_izq_joint" type="continuous"><parent link="direccion_del_izq"/><child link="rueda_del_izq"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <joint name="rueda_med_izq_joint" type="continuous"><parent link="bogie_izq"/><child link="rueda_med_izq"/><origin xyz="0.1 0.052 -0.065" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <joint name="direccion_tras_izq_joint" type="revolute"><parent link="bogie_izq"/><child link="direccion_tras_izq"/><origin xyz="-0.1 0.052 -0.065" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.6" upper="1.6" effort="3.4" velocity="8"/><dynamics damping="0.5" friction="0"/></joint>
+  <joint name="rueda_tras_izq_joint" type="continuous"><parent link="direccion_tras_izq"/><child link="rueda_tras_izq"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <joint name="balancin_der_joint" type="revolute"><parent link="base_link"/><child link="balancin_der"/><origin xyz="0 -0.09 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.35" upper="0.35" effort="200" velocity="5"/><dynamics damping="3" friction="0"/></joint>
+  <joint name="bogie_der_joint" type="revolute"><parent link="balancin_der"/><child link="bogie_der"/><origin xyz="-0.1 0 -0.11" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.35" upper="0.35" effort="200" velocity="5"/><dynamics damping="0.2" friction="0"/></joint>
+  <joint name="direccion_del_der_joint" type="revolute"><parent link="balancin_der"/><child link="direccion_del_der"/><origin xyz="0.2 -0.052 -0.175" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.6" upper="1.6" effort="3.4" velocity="8"/><dynamics damping="0.5" friction="0"/></joint>
+  <joint name="rueda_del_der_joint" type="continuous"><parent link="direccion_del_der"/><child link="rueda_del_der"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <joint name="rueda_med_der_joint" type="continuous"><parent link="bogie_der"/><child link="rueda_med_der"/><origin xyz="0.1 -0.052 -0.065" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <joint name="direccion_tras_der_joint" type="revolute"><parent link="bogie_der"/><child link="direccion_tras_der"/><origin xyz="-0.1 -0.052 -0.065" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.6" upper="1.6" effort="3.4" velocity="8"/><dynamics damping="0.5" friction="0"/></joint>
+  <joint name="rueda_tras_der_joint" type="continuous"><parent link="direccion_tras_der"/><child link="rueda_tras_der"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="1.8" velocity="3.665"/><dynamics damping="0.01" friction="0"/></joint>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"><topic>/joint_states</topic></plugin>
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce"><joint_name>balancin_izq_joint</joint_name></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>direccion_del_izq_joint</joint_name><topic>/direccion_del_izq_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_del_izq_joint</joint_name><topic>/rueda_del_izq_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_med_izq_joint</joint_name><topic>/rueda_med_izq_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>direccion_tras_izq_joint</joint_name><topic>/direccion_tras_izq_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_tras_izq_joint</joint_name><topic>/rueda_tras_izq_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce"><joint_name>balancin_der_joint</joint_name></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>direccion_del_der_joint</joint_name><topic>/direccion_del_der_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_del_der_joint</joint_name><topic>/rueda_del_der_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_med_der_joint</joint_name><topic>/rueda_med_der_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>direccion_tras_der_joint</joint_name><topic>/direccion_tras_der_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rueda_tras_der_joint</joint_name><topic>/rueda_tras_der_joint/cmd_vel</topic><initial_velocity>0</initial_velocity></plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher"><dimensions>3</dimensions><odom_frame>odom</odom_frame><robot_base_frame>base_link</robot_base_frame><odom_topic>/rover_6wd/odom_real</odom_topic><tf_topic>/rover_6wd/tf_real</tf_topic><odom_publish_frequency>50</odom_publish_frequency></plugin>
+  </gazebo>
+</robot>

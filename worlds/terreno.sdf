@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="mundo">
+    <physics name="fisica" type="dart"><max_step_size>0.002</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <gravity>0 0 -9.81</gravity>
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="col"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="vis"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="escalon_izq"><static>true</static><pose>2 0.3 0.0225 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.5 0.5 0.045</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision><visual name="v"><geometry><box><size>0.5 0.5 0.045</size></box></geometry><material><ambient>0.55 0.35 0.25 1</ambient><diffuse>0.55 0.35 0.25 1</diffuse></material></visual></link></model>
+    <model name="piedra_1"><static>true</static><pose>3.2 -0.26 0.018 0 0 0.4</pose><link name="l"><collision name="c"><geometry><box><size>0.12 0.15 0.036</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision><visual name="v"><geometry><box><size>0.12 0.15 0.036</size></box></geometry><material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.4 0.38 0.35 1</diffuse></material></visual></link></model>
+    <model name="piedra_2"><static>true</static><pose>3.6 0.26 0.0135 0 0 -0.3</pose><link name="l"><collision name="c"><geometry><box><size>0.15 0.12 0.027</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision><visual name="v"><geometry><box><size>0.15 0.12 0.027</size></box></geometry><material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.4 0.38 0.35 1</diffuse></material></visual></link></model>
+    <model name="rampa_subida"><static>true</static><pose>5.5 0 0.0668241 0 -0.174533 0</pose><link name="l"><collision name="c"><geometry><box><size>1 1.2 0.05</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision><visual name="v"><geometry><box><size>1 1.2 0.05</size></box></geometry><material><ambient>0.6 0.6 0.55 1</ambient><diffuse>0.6 0.6 0.55 1</diffuse></material></visual></link></model>
+    <model name="rampa_bajada"><static>true</static><pose>6.5 0 0.0668241 0 0.174533 0</pose><link name="l"><collision name="c"><geometry><box><size>1 1.2 0.05</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision><visual name="v"><geometry><box><size>1 1.2 0.05</size></box></geometry><material><ambient>0.6 0.6 0.55 1</ambient><diffuse>0.6 0.6 0.55 1</diffuse></material></visual></link></model>
+  </world>
+</sdf>

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(rover_6wd)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes launch worlds rviz config DESTINATION share/${PROJECT_NAME})
+file(GLOB SCRIPTS scripts/*.py)
+install(PROGRAMS ${SCRIPTS} DESTINATION lib/${PROJECT_NAME})
+ament_package()
